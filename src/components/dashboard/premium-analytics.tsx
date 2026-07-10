@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Crown, TrendingUp } from "lucide-react";
 import { cn, formatIDR, getMonthlyEquivalent } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import type { Subscription } from "@/types";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -335,13 +335,15 @@ export function AnalyticsTeaser() {
         <p className="text-xs text-muted-foreground text-center max-w-52 mb-4 leading-relaxed">
           Lihat tren pengeluaran 12 bulan dan proyeksi tahunan langgananmu
         </p>
-        <Button
-          asChild
-          size="sm"
-          className="bg-amber-500 hover:bg-amber-600 text-white dark:bg-amber-500 dark:hover:bg-amber-600"
+        <Link
+          href="/subscriptions"
+          className={cn(
+            buttonVariants({ size: "sm" }),
+            "bg-amber-500 hover:bg-amber-600 text-white dark:bg-amber-500 dark:hover:bg-amber-600"
+          )}
         >
-          <Link href="/subscriptions">Upgrade ke Premium</Link>
-        </Button>
+          Upgrade ke Premium
+        </Link>
       </div>
     </div>
   );
